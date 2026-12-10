@@ -1,0 +1,11 @@
+# Task 1: Check robots.txt to Ensure Policy Compliance
+# https://books.toscrape.com/robots.txt doesn't exist, so we're good to go.
+
+# Task 2: Understanding HTML and the DOM for Books to Scrape
+# 3. <article class="product_pod">
+# 4. Book's title element: <a href="catalogue/a-light-in-the-attic_1000/index.html" title="A Light in the Attic">A Light in the ...</a>
+# 5. Product price element: <div class="product_price">
+# <p class="price_color">£51.77</p>
+# 6. Star Rating. <p class="star-rating Three">
+
+# Task 3: Write a Program to Extract this Data

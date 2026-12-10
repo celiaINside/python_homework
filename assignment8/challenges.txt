@@ -1,0 +1,7 @@
+So first, sometimes the same information appears in multiple places on a webpage. I had all my 10 Vulnerabilities coming up twice for 20 items
+in all, which was not what I was looking for.
+
+Then, you have to be REALLY specific (using XPath helps). My original try at the code had other sections included in the output because 
+my code wasn't specific enough to the Top 10 items.
+
+I also had trouble with the for loop grabbing text content from the Top 10 items. Again, I had to be more specific.
