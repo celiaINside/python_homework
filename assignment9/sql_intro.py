@@ -97,3 +97,52 @@ def add_subscription (cursor, subscriber_id, magazine_id, expiration_date):
 
 conn.commit()
 conn.close()
+
+# Insert sample data into tables
+
+with sqlite3.connect("../db/magazines.db") as conn:
+    conn.execute("PRAGMA foreign_keys = 1") # This turns on the foreign key constraint
+    cursor = conn.cursor()
+
+    add_publisher(cursor, 'Kirby')  
+    add_publisher(cursor, 'Colgate')  
+    add_publisher(cursor, 'Mills & Sons')  
+
+    add_magazine(cursor, 'Essence', 1)  
+    add_magazine(cursor, 'Sports Gal', 2)     
+    add_magazine(cursor, 'Lady', 2) 
+
+    add_subscriber(cursor, 'Jane Doe', '101 Smith Street')
+    add_subscriber(cursor, 'Mack Bricks', '10 Brown Street')
+    add_subscriber(cursor, 'Faith Lewis', '93 Rainbow Road')
+
+    add_subscription(cursor, 3, 2, '2027-01-01')
+    add_subscription(cursor, 1, 3, '2027-02-05')
+    add_subscription(cursor, 2, 1, '2027-08-08')
+
+    conn.commit() 
+    # If the with block ends without an exception, the with statement commits the transaction for you.
+    # If an exception occurs, the transaction is rolled back.  The with statement does not close the connection.
+    print("Sample data inserted successfully.")
+
+# Task 4: Write SQL Queries
+# Write a query to retrieve all information from the subscribers table.
+    cursor.execute("SELECT * FROM subscribers")
+    subscribers = cursor.fetchall()
+
+    print(subscribers)    
+
+# Write a query to retrieve all magazines sorted by name.
+    cursor.execute("SELECT * FROM magazines ORDER BY mag_name")
+    magazines = cursor.fetchall()
+    
+    print(magazines)
+
+#Write a query to find magazines for a particular publisher, one of the publishers you created. This requires a JOIN.
+    cursor.execute("SELECT magazines.mag_name FROM magazines JOIN publishers ON magazines.publisher_id = publishers.publisher_id WHERE publishers.name = 'Colgate'")
+    results = cursor.fetchall()
+        
+    print(results)
+
+# Task 5: Read Data into a DataFrame
+# see sql_intro_2.py
