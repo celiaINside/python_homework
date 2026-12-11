@@ -29,11 +29,11 @@ result = df.groupby('product_id').agg({'line_item_id': 'count', 'total': 'sum', 
 print(result.head())
 
 #Sort the DataFrame by the product_name column.
-df.sort_values(by='product_name',ascending=False,inplace=True)
+result.sort_values(by='product_name',ascending=False,inplace=True)
 print(df)
 
 #Add code to write this DataFrame to a file order_summary.csv, which should be written in the assignment9 directory. 
 # Verify that this file is correct.
 import csv
 
-df.to_csv("order_summary.csv", index=True)
+result.to_csv("order_summary.csv", index=True)
