@@ -30,7 +30,7 @@ print(result.head())
 
 #Sort the DataFrame by the product_name column.
 result.sort_values(by='product_name',ascending=False,inplace=True)
-print(df)
+print(result.head)
 
 #Add code to write this DataFrame to a file order_summary.csv, which should be written in the assignment9 directory. 
 # Verify that this file is correct.
