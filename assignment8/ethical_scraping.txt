@@ -1,0 +1,14 @@
+# Task 5: Ethical Web Scraping
+
+Which sections of the website are restricted for crawling?
+The entire w section (Internal MediaWiki pages and functionality); api section; trap section; special pages.
+
+Are there specific rules for certain user agents?
+Yes! There are many specific agents listed out (for ex. Fetch, WebZIP, IsraBot) with heavier disallows stated than for regular crawlers.
+
+Reflect on why websites use robots.txt and write 2-3 sentences explaining its purpose and how it promotes ethical scraping. 
+Put these in ethical_scraping.txt in your python_homework/assignment8 directory.
+
+Websites use robots.txt to protect themselves against harmful crawlers that can negatively affect the website, or take content that they should
+not be allowed to take. The existence of a robots.txt file creates a written, stated list of rules that could probably be referenced for legal
+purposes should it come to that in a battle with crawlers. A file like that also provides guidance for everyone who wants to web scrape ethically.
